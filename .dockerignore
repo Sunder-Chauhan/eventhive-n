@@ -1,0 +1,9 @@
+.git/
+target/
+data/
+.vscode/
+.mvn/wrapper/maven-wrapper.jar
+~$*
+*.docx
+*.pdf
+*.html
