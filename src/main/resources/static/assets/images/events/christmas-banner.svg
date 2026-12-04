@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Christmas Celebration placeholder banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F3FF"/>
+      <stop offset="50%" stop-color="#D7C9F8"/>
+      <stop offset="100%" stop-color="#9A7EE0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="35%" r="42%">
+      <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FFFDF5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#bg)"/>
+  <rect width="1200" height="520" fill="url(#glow)"/>
+  <circle cx="950" cy="180" r="155" fill="#FFFFFF" fill-opacity="0.22"/>
+  <circle cx="200" cy="95" r="70" fill="#FFFFFF" fill-opacity="0.25"/>
+  <circle cx="1070" cy="400" r="95" fill="#51416F" fill-opacity="0.12"/>
+  <text x="950" y="212" text-anchor="middle" font-size="105">🎄</text>
+  <text x="90" y="175" font-family="DM Sans, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#51416F">EVENTHIVE • FESTIVAL</text>
+  <text x="90" y="255" font-family="Georgia, serif" font-size="60" font-weight="700" fill="#211F25">Christmas Celebration</text>
+  <text x="90" y="312" font-family="DM Sans, Arial, sans-serif" font-size="24" fill="#3B2F52">Carols, lights, Secret Santa &amp; winter joy</text>
+  <rect x="90" y="362" width="235" height="44" rx="22" fill="#FEFCFF" fill-opacity="0.88"/>
+  <text x="207" y="390" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#51416F">WINTER CAMPUS FEST</text>
+</svg>

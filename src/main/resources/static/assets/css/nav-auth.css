@@ -1,0 +1,342 @@
+/* ==============================
+   EVENTHIVE - NAVBAR AUTH STATE
+================================ */
+
+.nav-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 13px 6px 7px;
+    background: var(--lavender-light);
+    border: 1px solid var(--lavender-primary);
+    border-radius: 999px;
+    transition: 0.2s;
+}
+
+a.nav-user-pill:hover {
+    background: var(--lavender);
+    border-color: var(--lavender-dark);
+}
+
+.nav-user-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--lavender-dark);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nav-user-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-user-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    max-width: 165px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nav-user-role {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--purple-dark);
+    background: white;
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.logout-btn {
+    padding: 9px 16px;
+    border-radius: 9px;
+    border: 1px solid var(--lavender-primary);
+    background: white;
+    color: var(--purple-dark);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.logout-btn:hover {
+    background: var(--lavender-light);
+    border-color: var(--lavender-dark);
+    color: var(--text-dark);
+}
+
+.nav-dashboard-btn {
+    padding: 9px 16px;
+    border-radius: 9px;
+    background: var(--lavender-dark);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.nav-dashboard-btn:hover {
+    background: var(--purple-dark);
+}
+
+.hero-dashboard-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 22px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--lavender-dark);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(128, 101, 189, 0.22);
+    transition: 0.25s;
+}
+
+.hero-dashboard-back-link:hover {
+    background: var(--purple-dark);
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   THEME TOGGLE BUTTON
+================================ */
+
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--lavender-light);
+    color: var(--purple-dark);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.2s;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--lavender);
+    border-color: var(--lavender-primary);
+    transform: translateY(-1px);
+}
+
+.theme-icon {
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* ==============================
+   DARK MODE THEME OVERRIDES
+================================ */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --lavender-light: #1B1726;
+    --lavender: #272138;
+    --lavender-primary: #5E4B8E;
+    --lavender-medium: #9A82D9;
+    --lavender-dark: #A58CEB;
+    --purple-dark: #E2D9FA;
+    --text-dark: #F3EFFC;
+    --text-muted: #BEB5D4;
+    --black: #FAF8FF;
+    --white: #121019;
+    --border: #2F2942;
+}
+
+:root[data-theme="dark"] body {
+    background: var(--white);
+    color: var(--text-dark);
+}
+
+:root[data-theme="dark"] .header {
+    background: rgba(18, 16, 25, 0.94);
+    border-bottom-color: var(--border);
+}
+
+:root[data-theme="dark"] .event-card,
+:root[data-theme="dark"] .floating-card,
+:root[data-theme="dark"] .secondary-btn,
+:root[data-theme="dark"] .auth-card,
+:root[data-theme="dark"] .filter-card,
+:root[data-theme="dark"] .dash-event-card,
+:root[data-theme="dark"] .reg-item-card,
+:root[data-theme="dark"] .profile-card,
+:root[data-theme="dark"] .panel-card,
+:root[data-theme="dark"] .kpi-card,
+:root[data-theme="dark"] .org-stat-card,
+:root[data-theme="dark"] .stat-card,
+:root[data-theme="dark"] .perf-card,
+:root[data-theme="dark"] .assigned-event-card,
+:root[data-theme="dark"] .perf-request-card,
+:root[data-theme="dark"] .modal-card,
+:root[data-theme="dark"] .event-detail-card,
+:root[data-theme="dark"] .event-tab,
+:root[data-theme="dark"] .dash-tab,
+:root[data-theme="dark"] .admin-tab,
+:root[data-theme="dark"] .org-tab,
+:root[data-theme="dark"] .reg-pill,
+:root[data-theme="dark"] .filter-pill,
+:root[data-theme="dark"] .gallery-thumb,
+:root[data-theme="dark"] .logout-btn,
+:root[data-theme="dark"] .session-logout-btn,
+:root[data-theme="dark"] .loading-state,
+:root[data-theme="dark"] .empty-state {
+    background: #1A1625;
+    border-color: var(--border);
+    color: var(--text-dark);
+}
+
+:root[data-theme="dark"] .event-tab.active,
+:root[data-theme="dark"] .dash-tab.active,
+:root[data-theme="dark"] .admin-tab.active,
+:root[data-theme="dark"] .org-tab.active,
+:root[data-theme="dark"] .reg-pill.active,
+:root[data-theme="dark"] .reg-pill:hover,
+:root[data-theme="dark"] .filter-pill.active,
+:root[data-theme="dark"] .filter-pill:hover {
+    background: var(--lavender-dark);
+    border-color: var(--lavender-dark);
+    color: #121019;
+}
+
+:root[data-theme="dark"] .signup-btn,
+:root[data-theme="dark"] .primary-btn,
+:root[data-theme="dark"] .nav-dashboard-btn,
+:root[data-theme="dark"] .hero-dashboard-back-link,
+:root[data-theme="dark"] .reg-action-btn.participant,
+:root[data-theme="dark"] .perf-submit-btn {
+    background: var(--lavender-dark);
+    color: #121019;
+}
+
+:root[data-theme="dark"] .signup-btn:hover,
+:root[data-theme="dark"] .primary-btn:hover,
+:root[data-theme="dark"] .nav-dashboard-btn:hover,
+:root[data-theme="dark"] .hero-dashboard-back-link:hover,
+:root[data-theme="dark"] .reg-action-btn.participant:hover,
+:root[data-theme="dark"] .perf-submit-btn:hover {
+    background: #BCA6F4;
+    color: #121019;
+}
+
+:root[data-theme="dark"] .nav-user-role {
+    background: #272138;
+    color: var(--purple-dark);
+    border-color: var(--border);
+}
+
+:root[data-theme="dark"] .theme-toggle-btn {
+    background: #272138;
+    border-color: #463A6A;
+    color: #FAF8FF;
+}
+
+:root[data-theme="dark"] .theme-toggle-btn:hover {
+    background: #352C4D;
+    border-color: var(--lavender-dark);
+}
+
+:root[data-theme="dark"] .main-visual-card,
+:root[data-theme="dark"] .showcase-card {
+    background: linear-gradient(145deg, #2D2545, #473970);
+    color: var(--black);
+}
+
+:root[data-theme="dark"] .main-visual-card p,
+:root[data-theme="dark"] .visual-bottom,
+:root[data-theme="dark"] .showcase-card > p,
+:root[data-theme="dark"] .showcase-card h2 span,
+:root[data-theme="dark"] .showcase-footer {
+    color: #DDD3FA;
+}
+
+:root[data-theme="dark"] .showcase-tag,
+:root[data-theme="dark"] .showcase-highlights li {
+    background: rgba(18, 16, 25, 0.72);
+    border-color: rgba(165, 140, 235, 0.25);
+    color: var(--text-dark);
+}
+
+:root[data-theme="dark"] .showcase-highlights small {
+    color: var(--text-muted);
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+    background: #14111D !important;
+    border-color: var(--border) !important;
+    color: var(--text-dark) !important;
+}
+
+:root[data-theme="dark"] input:disabled {
+    background: #1E192B !important;
+    color: var(--text-muted) !important;
+}
+
+:root[data-theme="dark"] .admin-table th,
+:root[data-theme="dark"] .org-table th {
+    background: #241E33;
+    color: var(--purple-dark);
+    border-bottom-color: var(--border);
+}
+
+:root[data-theme="dark"] .admin-table td,
+:root[data-theme="dark"] .org-table td {
+    border-bottom-color: #272136;
+    color: var(--text-dark);
+}
+
+:root[data-theme="dark"] .event-detail-heading,
+:root[data-theme="dark"] .event-gallery-section {
+    border-color: var(--border);
+}
+
+:root[data-theme="dark"] .event-status,
+:root[data-theme="dark"] .dash-status-pill {
+    background: #272138;
+    color: var(--purple-dark);
+}
+
+:root[data-theme="dark"] .cta-section {
+    background: linear-gradient(120deg, #473675, #6D50B0);
+}
+
+:root[data-theme="dark"] .cta-btn {
+    background: #121019;
+    color: #FAF8FF;
+}
+
+:root[data-theme="dark"] footer {
+    background: #0D0B13;
+}
+
+@media (max-width: 650px) {
+    .nav-buttons {
+        flex-wrap: wrap;
+    }
+
+    .nav-user-name {
+        max-width: 120px;
+    }
+}

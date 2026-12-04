@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | EventHive</title>
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/nav-auth.css">
+    <link rel="stylesheet" href="/assets/css/student-dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Event<span>Hive.</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html">Explore Events</a></li>
+                <li><a href="student-dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="signup.html" class="signup-btn">Get Started</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main class="dashboard-main">
+
+        <!-- HERO / WELCOME HEADER -->
+        <section class="dashboard-hero">
+            <div class="dashboard-hero-inner">
+                <div class="dashboard-welcome">
+                    <div class="hero-label">
+                        <span class="label-dot"></span>
+                        STUDENT PORTAL
+                    </div>
+                    <h1>Welcome back, <span id="studentWelcomeName">Student</span>.</h1>
+                    <p id="studentSubtitle" class="dashboard-subtitle">
+                        Browse campus events, filter by category or date, and register as an Audience member or Participant.
+                    </p>
+                </div>
+
+                <div class="dashboard-stats" aria-label="Student summary statistics">
+                    <div class="stat-card">
+                        <span class="stat-label">Open Events</span>
+                        <strong id="statOpenEvents">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">My Registrations</span>
+                        <strong id="statMyRegistrations">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">As Participant</span>
+                        <strong id="statParticipantCount">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">As Audience</span>
+                        <strong id="statAudienceCount">0</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- MAIN WORKSPACE -->
+        <section class="dashboard-workspace">
+
+            <!-- Toast / Status Banner -->
+            <div id="dashboardBanner" class="dashboard-banner" role="status" aria-live="polite" hidden></div>
+
+            <!-- View Tabs -->
+            <div class="dashboard-tabs" role="tablist" aria-label="Student dashboard sections">
+                <button type="button" class="dash-tab active" data-tab="browse" role="tab" aria-selected="true">
+                    Browse Events
+                </button>
+                <button type="button" class="dash-tab" data-tab="registrations" role="tab" aria-selected="false">
+                    My Registrations <span id="registrationsBadge" class="tab-badge">0</span>
+                </button>
+                <button type="button" class="dash-tab" data-tab="profile" role="tab" aria-selected="false">
+                    My Profile
+                </button>
+            </div>
+
+
+            <!-- TAB 1: BROWSE EVENTS -->
+            <div id="tab-browse" class="dash-panel active" role="tabpanel">
+
+                <div class="filter-card">
+                    <div class="filter-grid">
+                        <div class="filter-field filter-search">
+                            <label for="searchInput">Search Events</label>
+                            <input
+                                type="search"
+                                id="searchInput"
+                                placeholder="Search by event name, venue, organizer..."
+                            >
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="categoryFilter">Category</label>
+                            <select id="categoryFilter">
+                                <option value="ALL">All Categories</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="statusFilter">Status</label>
+                            <select id="statusFilter">
+                                <option value="ALL">All Statuses</option>
+                                <option value="Upcoming">Upcoming</option>
+                                <option value="Ongoing">Ongoing</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="datePreset">Date Range</label>
+                            <select id="datePreset">
+                                <option value="ALL">All Dates</option>
+                                <option value="TODAY">Today</option>
+                                <option value="WEEK">Next 7 Days</option>
+                                <option value="MONTH">This Month</option>
+                                <option value="CUSTOM">Custom Range</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="dateFrom">From Date</label>
+                            <input type="date" id="dateFrom">
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="dateTo">To Date</label>
+                            <input type="date" id="dateTo">
+                        </div>
+
+                        <div class="filter-field">
+                            <label for="sortBy">Sort By</label>
+                            <select id="sortBy">
+                                <option value="DATE_ASC">Soonest First</option>
+                                <option value="DATE_DESC">Latest First</option>
+                                <option value="POPULAR">Most Registered</option>
+                                <option value="NAME_ASC">Name (A–Z)</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-actions">
+                            <button type="button" id="resetFiltersBtn" class="reset-filters-btn">
+                                Reset Filters
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="categoryChips" class="category-chips" aria-label="Quick category filters"></div>
+                </div>
+
+                <div class="results-bar">
+                    <p id="resultsSummary">Loading events...</p>
+                </div>
+
+                <div id="dashboardEventGrid" class="dashboard-event-grid">
+                    <p class="loading-state">Loading campus events...</p>
+                </div>
+
+            </div>
+
+
+            <!-- TAB 2: MY REGISTRATIONS -->
+            <div id="tab-registrations" class="dash-panel" role="tabpanel" hidden>
+
+                <div class="reg-toolbar">
+                    <div>
+                        <h2>My Registered Events</h2>
+                        <p>Switch between Audience and Participant or manage your confirmed seats.</p>
+                    </div>
+
+                    <div class="reg-filter-pills" id="regFilterPills">
+                        <button type="button" class="reg-pill active" data-reg-filter="ALL">All</button>
+                        <button type="button" class="reg-pill" data-reg-filter="CONFIRMED">Confirmed</button>
+                        <button type="button" class="reg-pill" data-reg-filter="PARTICIPANT">Participant</button>
+                        <button type="button" class="reg-pill" data-reg-filter="AUDIENCE">Audience</button>
+                        <button type="button" class="reg-pill" data-reg-filter="CANCELLED">Cancelled</button>
+                    </div>
+                </div>
+
+                <div id="registrationsList" class="registrations-list">
+                    <p class="loading-state">Loading your registrations...</p>
+                </div>
+
+                <div class="perf-section-divider">
+                    <h2>My Performance Participation Requests</h2>
+                    <p>Track organizer approvals for event performances and stage acts.</p>
+                </div>
+
+                <div id="performanceRequestsList" class="registrations-list">
+                    <p class="loading-state">Loading performance requests...</p>
+                </div>
+
+            </div>
+
+
+            <!-- TAB 3: MY PROFILE -->
+            <div id="tab-profile" class="dash-panel" role="tabpanel" hidden>
+
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <h2>Student Profile</h2>
+                        <p>Keep your campus details up to date for smooth event check-ins and participation.</p>
+                    </div>
+
+                    <form id="profileForm" class="profile-form" novalidate>
+                        <div class="profile-grid">
+                            <div class="profile-field">
+                                <label for="profileFullName">Full Name</label>
+                                <input type="text" id="profileFullName" required placeholder="Your full name">
+                            </div>
+
+                            <div class="profile-field">
+                                <label for="profileEmail">Email Address</label>
+                                <input type="email" id="profileEmail" disabled>
+                            </div>
+
+                            <div class="profile-field">
+                                <label for="profileRollNumber">Roll Number / Student ID</label>
+                                <input type="text" id="profileRollNumber" placeholder="e.g. CS2026-042">
+                            </div>
+
+                            <div class="profile-field">
+                                <label for="profileDepartment">Department</label>
+                                <input type="text" id="profileDepartment" placeholder="e.g. Computer Science">
+                            </div>
+
+                            <div class="profile-field">
+                                <label for="profileYearSemester">Year / Semester</label>
+                                <input type="text" id="profileYearSemester" placeholder="e.g. 3rd Year / Sem 6">
+                            </div>
+
+                            <div class="profile-field">
+                                <label for="profileContactNumber">Contact Number</label>
+                                <input type="tel" id="profileContactNumber" placeholder="e.g. +91 98765 43210">
+                            </div>
+                        </div>
+
+                        <div class="profile-actions">
+                            <button type="submit" id="saveProfileBtn" class="primary-btn">
+                                Save Profile <span>→</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PERFORMANCES MODAL -->
+    <div id="performancesModal" class="modal-backdrop" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="perfModalTitle">
+            <div class="modal-head">
+                <div>
+                    <span class="dash-card-category" id="perfModalCategory">EVENT PERFORMANCES</span>
+                    <h2 id="perfModalTitle">Performances</h2>
+                </div>
+                <button type="button" id="closePerfModalBtn" class="modal-close-btn" aria-label="Close">✕</button>
+            </div>
+            <div id="perfModalBody" class="perf-modal-body">
+                <p class="loading-state">Loading performances...</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    Event<span>Hive.</span>
+                </a>
+
+                <p>
+                    Bringing people together, one event
+                    and one memory at a time.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="events.html">All Events</a>
+                <a href="student-dashboard.html">Student Dashboard</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Account</h4>
+                <a href="login.html">Login</a>
+                <a href="signup.html">Create Account</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Connect</h4>
+                <a href="mailto:eventhive@example.com">Contact Us</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 EventHive. All rights reserved.</p>
+            <p>Made with ♡ for campus communities.</p>
+        </div>
+
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/student-dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Farewell Party placeholder banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDE5FF"/>
+      <stop offset="50%" stop-color="#C4B2F3"/>
+      <stop offset="100%" stop-color="#8065BD"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#bg)"/>
+  <rect width="1200" height="520" fill="url(#glow)"/>
+  <circle cx="960" cy="140" r="170" fill="#FFFFFF" fill-opacity="0.14"/>
+  <circle cx="960" cy="140" r="115" fill="#FFFFFF" fill-opacity="0.18"/>
+  <circle cx="170" cy="430" r="140" fill="#51416F" fill-opacity="0.12"/>
+  <text x="960" y="168" text-anchor="middle" font-size="92">🎓</text>
+  <text x="90" y="175" font-family="DM Sans, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#51416F">EVENTHIVE • CELEBRATION</text>
+  <text x="90" y="255" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#211F25">Farewell Party</text>
+  <text x="90" y="312" font-family="DM Sans, Arial, sans-serif" font-size="24" fill="#3B2F52">Memories, friendships &amp; new beginnings</text>
+  <rect x="90" y="362" width="235" height="44" rx="22" fill="#FEFCFF" fill-opacity="0.85"/>
+  <text x="207" y="390" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#51416F">CLASS OF 2026 SEND-OFF</text>
+</svg>

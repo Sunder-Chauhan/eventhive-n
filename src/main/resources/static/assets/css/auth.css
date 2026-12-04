@@ -1,0 +1,529 @@
+/* ==============================
+   EVENTHIVE - AUTH PAGE STYLES
+   Shared by login.html & signup.html
+================================ */
+
+.login-btn.active {
+    color: var(--lavender-dark);
+    background: var(--lavender-light);
+}
+
+.signup-btn.active {
+    background: var(--purple-dark);
+    box-shadow: 0 6px 16px rgba(81, 65, 111, 0.25);
+}
+
+.auth-page {
+    min-height: calc(100vh - 80px);
+    background:
+        radial-gradient(circle at 12% 18%, rgba(237, 229, 255, 0.7), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(247, 243, 255, 0.9), transparent 45%),
+        var(--white);
+    padding: 55px 35px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+    align-items: center;
+}
+
+
+/* ==============================
+   SHOWCASE PANEL
+================================ */
+
+.auth-showcase {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.showcase-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.showcase-circle-one {
+    width: 380px;
+    height: 380px;
+    background: var(--lavender-light);
+}
+
+.showcase-circle-two {
+    width: 310px;
+    height: 310px;
+    border: 1px solid var(--lavender-primary);
+}
+
+.showcase-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 440px;
+    padding: 42px 34px;
+    border-radius: 26px;
+    background: linear-gradient(145deg, #E6DCFC, #C4B2F3);
+    box-shadow: 0 22px 55px rgba(128, 101, 189, 0.2);
+    color: var(--black);
+}
+
+.showcase-decoration {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    font-size: 26px;
+    color: white;
+}
+
+.showcase-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: var(--purple-dark);
+    background: rgba(254, 252, 255, 0.72);
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+}
+
+.showcase-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+    color: var(--black);
+}
+
+.showcase-card h2 span {
+    color: var(--purple-dark);
+}
+
+.showcase-card > p {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--purple-dark);
+}
+
+.showcase-highlights {
+    list-style: none;
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.showcase-highlights li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(254, 252, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    padding: 13px 16px;
+    border-radius: 14px;
+}
+
+.showcase-highlights li span {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.showcase-highlights strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.showcase-highlights small {
+    font-size: 12px;
+    color: var(--purple-dark);
+}
+
+.showcase-footer {
+    margin-top: 26px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(81, 65, 111, 0.2);
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    color: var(--purple-dark);
+}
+
+
+/* ==============================
+   AUTH FORM CARD
+================================ */
+
+.auth-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 44px 40px;
+    box-shadow: 0 20px 50px rgba(81, 65, 111, 0.08);
+}
+
+.auth-label {
+    margin-bottom: 18px;
+}
+
+.auth-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    line-height: 1.18;
+    letter-spacing: -1px;
+    color: var(--black);
+}
+
+.auth-card h1 span {
+    color: var(--lavender-dark);
+}
+
+.auth-subtitle {
+    margin-top: 10px;
+    margin-bottom: 26px;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.session-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: var(--lavender-light);
+    border: 1px solid var(--lavender-primary);
+}
+
+.session-notice[hidden],
+.form-message[hidden] {
+    display: none;
+}
+
+.session-notice strong {
+    display: block;
+    font-size: 13px;
+    color: var(--purple-dark);
+}
+
+.session-notice small {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.session-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.session-link {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--lavender-dark);
+}
+
+.session-link:hover {
+    color: var(--purple-dark);
+}
+
+.session-logout-btn {
+    border: 1px solid var(--lavender-primary);
+    background: white;
+    color: var(--purple-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.session-logout-btn:hover {
+    background: var(--lavender);
+}
+
+.form-message {
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.form-message.error {
+    background: #FFF1F3;
+    color: #9F1239;
+    border: 1px solid #FECDD3;
+}
+
+.form-message.success {
+    background: #ECFDF5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label,
+.form-group-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--purple-dark);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text-dark);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #7D768E;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus {
+    outline: none;
+    background: white;
+    border-color: var(--lavender-dark);
+    box-shadow: 0 0 0 4px rgba(196, 178, 243, 0.35);
+}
+
+.password-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-field input {
+    padding-right: 68px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    border: none;
+    background: transparent;
+    color: var(--lavender-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.toggle-password:hover {
+    color: var(--purple-dark);
+    background: var(--lavender-light);
+}
+
+
+/* ==============================
+   ROLE SELECTOR (SIGNUP)
+================================ */
+
+.role-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.role-option {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.role-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.role-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.role-card:hover {
+    border-color: var(--lavender-primary);
+    background: var(--lavender-light);
+}
+
+.role-option input[type="radio"]:checked + .role-card {
+    border-color: var(--lavender-dark);
+    background: var(--lavender-light);
+    box-shadow: 0 0 0 3px rgba(196, 178, 243, 0.3);
+}
+
+.role-option input[type="radio"]:focus-visible + .role-card {
+    box-shadow: 0 0 0 4px rgba(196, 178, 243, 0.45);
+}
+
+.role-icon {
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.role-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.role-text small {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-top: 2px;
+}
+
+.field-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.auth-submit-btn {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.auth-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.auth-footer-links {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+.auth-footer-links a {
+    color: var(--lavender-dark);
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.auth-footer-links a:hover {
+    color: var(--purple-dark);
+}
+
+.back-home-link {
+    font-size: 12px;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+    .auth-wrapper {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        gap: 28px;
+    }
+
+    .auth-showcase {
+        order: 2;
+        padding: 10px 0;
+    }
+
+    .showcase-circle-one {
+        width: 300px;
+        height: 300px;
+    }
+
+    .showcase-circle-two {
+        width: 240px;
+        height: 240px;
+    }
+}
+
+@media (max-width: 650px) {
+    .auth-page {
+        padding: 35px 20px 60px;
+    }
+
+    .auth-card {
+        padding: 30px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 32px;
+    }
+
+    .session-notice {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .role-selector {
+        grid-template-columns: 1fr;
+    }
+
+    .showcase-card {
+        padding: 30px 24px;
+    }
+
+    .showcase-card h2 {
+        font-size: 30px;
+    }
+}

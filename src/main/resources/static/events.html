@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Events | EventHive</title>
+
+    <link rel="stylesheet" href="/assets/css/events.css">
+    <link rel="stylesheet" href="/assets/css/nav-auth.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">Event<span>Hive.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html" class="active">Explore Events</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="signup.html" class="signup-btn">Get Started</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Events Page Heading -->
+    <section class="events-hero">
+        <span class="section-tag">CAMPUS HAPPENINGS</span>
+        <h1>Explore <span>Events.</span></h1>
+        <p>Discover what's happening, find your interests and be part of something memorable.</p>
+    </section>
+
+    <!-- Event Categories -->
+    <section class="events-container">
+
+        <div class="event-tabs">
+            <button class="event-tab active">All Events</button>
+            <button class="event-tab">Upcoming</button>
+            <button class="event-tab">Ongoing</button>
+            <button class="event-tab">Completed</button>
+        </div>
+
+        <!-- Event Cards will be added here in the next step -->
+
+<div class="event-grid">
+
+    <!-- Farewell -->
+    <article class="event-card" data-status="upcoming">
+        <div class="event-image farewell">
+            <img src="/assets/images/farewell/farewell%20(1).jpeg" alt="Farewell Party">
+        </div>
+        <div class="event-details">
+            <span class="event-category">CELEBRATION</span>
+            <h3>Farewell Party</h3>
+            <p>A beautiful celebration of memories, friendships and new beginnings.</p>
+            <a href="event-details.html?slug=farewell" class="event-link">View Details →</a>
+        </div>
+    </article>
+
+    <!-- Christmas -->
+    <article class="event-card" data-status="upcoming">
+        <div class="event-image christmas">
+            <img src="/assets/images/christmas/christmas%20(1).jpeg" alt="Christmas Celebration">
+        </div>
+        <div class="event-details">
+            <span class="event-category">FESTIVAL</span>
+            <h3>Christmas Celebration</h3>
+            <p>Celebrate the season with music, decorations, fun and festive moments.</p>
+            <a href="event-details.html?slug=christmas" class="event-link">View Details →</a>
+        </div>
+    </article>
+
+    <!-- Deepotsav -->
+    <article class="event-card" data-status="completed">
+        <div class="event-image deepotsav">
+            <img src="/assets/images/carousel/deepotsav%201.jpeg" alt="Deepotsav">
+        </div>
+        <div class="event-details">
+            <span class="event-category">CULTURAL</span>
+            <h3>Deepotsav</h3>
+            <p>An evening filled with lights, traditions, creativity and celebration.</p>
+            <a href="event-details.html?slug=deepotsav" class="event-link">View Details →</a>
+        </div>
+    </article>
+
+    <!-- Hackathon -->
+    <article class="event-card" data-status="completed">
+        <div class="event-image hackathon">
+            <img src="/assets/images/hackathon/hackathon%201.jpeg" alt="Hackathon 2K26">
+        </div>
+        <div class="event-details">
+            <span class="event-category">TECHNOLOGY</span>
+            <h3>Hackathon 2K26</h3>
+            <p>A platform for innovative ideas, teamwork and exciting technical challenges.</p>
+            <a href="event-details.html?slug=hackathon" class="event-link">View Details →</a>
+        </div>
+    </article>
+
+    <!-- Janmashtami -->
+    <article class="event-card" data-status="completed">
+        <div class="event-image janmashtami">
+            <img src="/assets/images/janmashtmi/jan%201.jpeg" alt="Janmashtami Celebration">
+        </div>
+        <div class="event-details">
+            <span class="event-category">CULTURAL</span>
+            <h3>Janmashtami Celebration</h3>
+            <p>Experience the joy of culture, devotion, performances and traditions.</p>
+            <a href="event-details.html?slug=janmashtami" class="event-link">View Details →</a>
+        </div>
+    </article>
+
+    <!-- Teachers Day -->
+    <article class="event-card" data-status="completed">
+        <div class="event-image teachers">
+            <img src="/assets/images/teacher/teacher%201.jpeg" alt="Teachers' Day">
+        </div>
+        <div class="event-details">
+            <span class="event-category">CELEBRATION</span>
+            <h3>Teachers' Day</h3>
+            <p>A special day dedicated to appreciating our teachers and their guidance.</p>
+            <a href="event-details.html?slug=teachers-day" class="event-link">View Details →</a>
+        </div>
+    </article>
+
+</div>
+
+
+    </section>
+
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/events.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Hackathon 2K26 placeholder banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4E7FF"/>
+      <stop offset="50%" stop-color="#B8BCF2"/>
+      <stop offset="100%" stop-color="#6F67BD"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="520" fill="url(#bg)"/>
+  <rect width="1200" height="520" fill="url(#grid)"/>
+  <circle cx="955" cy="185" r="155" fill="#FFFFFF" fill-opacity="0.22"/>
+  <text x="955" y="218" text-anchor="middle" font-size="100">💻</text>
+  <text x="90" y="175" font-family="DM Sans, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#3B356B">EVENTHIVE • TECHNOLOGY</text>
+  <text x="90" y="255" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#211F25">Hackathon 2K26</text>
+  <text x="90" y="312" font-family="DM Sans, Arial, sans-serif" font-size="24" fill="#2F2954">24-hour coding sprint, prototypes &amp; innovation</text>
+  <rect x="90" y="362" width="245" height="44" rx="22" fill="#FEFCFF" fill-opacity="0.88"/>
+  <text x="212" y="390" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#51416F">BUILD • PITCH • WIN</text>
+</svg>

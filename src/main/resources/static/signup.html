@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Get Started | EventHive</title>
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/nav-auth.css">
+    <link rel="stylesheet" href="/assets/css/auth.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Event<span>Hive.</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html">Explore Events</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="signup.html" class="signup-btn active">Get Started</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- SIGNUP SECTION -->
+    <main class="auth-page">
+
+        <section class="auth-wrapper">
+
+            <!-- Left Editorial / Brand Panel -->
+            <div class="auth-showcase">
+                <div class="showcase-circle showcase-circle-one"></div>
+                <div class="showcase-circle showcase-circle-two"></div>
+
+                <div class="showcase-card">
+                    <div class="showcase-decoration">✦</div>
+                    <span class="showcase-tag">JOIN EVENTHIVE</span>
+
+                    <h2>Your Next Memory<br><span>Starts Here.</span></h2>
+
+                    <p>
+                        Create your free EventHive account to explore campus fests,
+                        connect with communities, or organize your own events.
+                    </p>
+
+                    <ul class="showcase-highlights">
+                        <li>
+                            <span>🎓</span>
+                            <div>
+                                <strong>Student Account</strong>
+                                <small>Discover cultural nights, hackathons & fests</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span>🎤</span>
+                            <div>
+                                <strong>Organizer Account</strong>
+                                <small>Publish and manage campus events with ease</small>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="showcase-footer">
+                        <span>DISCOVER • PARTICIPATE • CELEBRATE</span>
+                        <span>♡</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Signup Form Card -->
+            <div class="auth-card">
+                <div class="hero-label auth-label">
+                    <span class="label-dot"></span>
+                    CREATE ACCOUNT
+                </div>
+
+                <h1>Get <span>Started.</span></h1>
+                <p class="auth-subtitle">
+                    Join your campus community by creating an EventHive account.
+                </p>
+
+                <!-- Existing Session Notice (shown if user is already logged in) -->
+                <div id="sessionNotice" class="session-notice" hidden>
+                    <div>
+                        <strong id="sessionUserText">Signed in</strong>
+                        <small>You already have an active session on this browser.</small>
+                    </div>
+                    <div class="session-actions">
+                        <a href="events.html" class="session-link">Go to Events →</a>
+                        <button type="button" id="logoutBtn" class="session-logout-btn">Sign out</button>
+                    </div>
+                </div>
+
+                <!-- Feedback Message -->
+                <div id="signupMessage" class="form-message" role="alert" aria-live="polite" hidden></div>
+
+                <form id="signupForm" class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Nandini Sharma"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@campus.edu"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <span class="form-group-label">I am joining as</span>
+                        <div class="role-selector" role="radiogroup" aria-label="Account role">
+                            <label class="role-option">
+                                <input type="radio" name="role" value="STUDENT" checked>
+                                <span class="role-card">
+                                    <span class="role-icon">🎓</span>
+                                    <span class="role-text">
+                                        <strong>Student</strong>
+                                        <small>Explore & join events</small>
+                                    </span>
+                                </span>
+                            </label>
+
+                            <label class="role-option">
+                                <input type="radio" name="role" value="ORGANIZER">
+                                <span class="role-card">
+                                    <span class="role-icon">🎤</span>
+                                    <span class="role-text">
+                                        <strong>Organizer</strong>
+                                        <small>Host & manage events</small>
+                                    </span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-field">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password (min. 6 characters)"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-toggle-password="password"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="password-field">
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Re-enter your password"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-toggle-password="confirmPassword"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="signupSubmitBtn" class="primary-btn auth-submit-btn">
+                        Create Account <span>→</span>
+                    </button>
+                </form>
+
+                <div class="auth-footer-links">
+                    <p>
+                        Already have an account?
+                        <a href="login.html">Sign in →</a>
+                    </p>
+                    <a href="index.html" class="back-home-link">← Back to Home</a>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    Event<span>Hive.</span>
+                </a>
+
+                <p>
+                    Bringing people together, one event
+                    and one memory at a time.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="events.html">All Events</a>
+                <a href="index.html#about">About Us</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Account</h4>
+                <a href="login.html">Login</a>
+                <a href="signup.html">Create Account</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Connect</h4>
+                <a href="mailto:eventhive@example.com">Contact Us</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 EventHive. All rights reserved.</p>
+            <p>Made with ♡ for campus communities.</p>
+        </div>
+
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/auth.js"></script>
+    <script src="/assets/js/signup.js"></script>
+
+</body>
+</html>

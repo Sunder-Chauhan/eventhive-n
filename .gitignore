@@ -1,0 +1,10 @@
+HELP.md
+target/
+data/
+.mvn/wrapper/maven-wrapper.jar
+
+### VS Code ###
+.vscode/
+
+### Temp / Office Lock Files ###
+~$*

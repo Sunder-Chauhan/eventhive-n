@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Campus community gathering placeholder">
+  <defs>
+    <linearGradient id="commBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDE5FF"/>
+      <stop offset="55%" stop-color="#C4B2F3"/>
+      <stop offset="100%" stop-color="#8065BD"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#commBg)"/>
+  <circle cx="230" cy="210" r="85" fill="#FEFCFF" fill-opacity="0.32"/>
+  <circle cx="570" cy="210" r="85" fill="#FEFCFF" fill-opacity="0.32"/>
+  <circle cx="400" cy="195" r="95" fill="#FEFCFF" fill-opacity="0.88"/>
+  <text x="400" y="220" text-anchor="middle" font-size="64">🤝</text>
+  <rect x="145" y="340" width="510" height="65" rx="14" fill="#24212B" fill-opacity="0.82"/>
+  <text x="400" y="381" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#FEFCFF">CAMPUS COMMUNITY &amp; NETWORKING</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Teachers Day placeholder banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8E6F7"/>
+      <stop offset="50%" stop-color="#D9BDE8"/>
+      <stop offset="100%" stop-color="#9B75C4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="76%" cy="35%" r="42%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#bg)"/>
+  <rect width="1200" height="520" fill="url(#glow)"/>
+  <circle cx="955" cy="185" r="155" fill="#FFFFFF" fill-opacity="0.22"/>
+  <text x="955" y="218" text-anchor="middle" font-size="105">🌷</text>
+  <text x="90" y="175" font-family="DM Sans, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4" fill="#51416F">EVENTHIVE • CELEBRATION</text>
+  <text x="90" y="255" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#211F25">Teachers' Day</text>
+  <text x="90" y="312" font-family="DM Sans, Arial, sans-serif" font-size="24" fill="#3B2F52">Gratitude, tributes &amp; faculty appreciation</text>
+  <rect x="90" y="362" width="245" height="44" rx="22" fill="#FEFCFF" fill-opacity="0.88"/>
+  <text x="212" y="390" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#51416F">HONORING MENTORS</text>
+</svg>

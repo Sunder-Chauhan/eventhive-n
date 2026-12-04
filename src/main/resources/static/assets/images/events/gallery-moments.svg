@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Event highlights and memories placeholder">
+  <defs>
+    <linearGradient id="momBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF4FF"/>
+      <stop offset="50%" stop-color="#E2D3FA"/>
+      <stop offset="100%" stop-color="#9B7FD9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#momBg)"/>
+  <circle cx="150" cy="110" r="46" fill="#FFFFFF" fill-opacity="0.45"/>
+  <circle cx="670" cy="130" r="62" fill="#FFFFFF" fill-opacity="0.35"/>
+  <circle cx="400" cy="195" r="92" fill="#FEFCFF" fill-opacity="0.9"/>
+  <text x="400" y="220" text-anchor="middle" font-size="62">✨</text>
+  <rect x="145" y="340" width="510" height="65" rx="14" fill="#51416F" fill-opacity="0.88"/>
+  <text x="400" y="381" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#FEFCFF">ACTIVITIES &amp; MEMORIES</text>
+</svg>

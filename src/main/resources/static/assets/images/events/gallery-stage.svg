@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Main stage and auditorium placeholder">
+  <defs>
+    <linearGradient id="stageBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F3FF"/>
+      <stop offset="55%" stop-color="#DDD0FA"/>
+      <stop offset="100%" stop-color="#A88BE8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#stageBg)"/>
+  <polygon points="150,0 320,500 60,500" fill="#FFFFFF" fill-opacity="0.22"/>
+  <polygon points="650,0 740,500 480,500" fill="#FFFFFF" fill-opacity="0.22"/>
+  <rect x="120" y="340" width="560" height="65" rx="14" fill="#51416F" fill-opacity="0.88"/>
+  <circle cx="400" cy="195" r="78" fill="#FEFCFF" fill-opacity="0.88"/>
+  <text x="400" y="218" text-anchor="middle" font-size="60">🎤</text>
+  <text x="400" y="381" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#FEFCFF">MAIN STAGE &amp; AUDITORIUM</text>
+</svg>

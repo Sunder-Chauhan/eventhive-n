@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Control Center | EventHive</title>
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/nav-auth.css">
+    <link rel="stylesheet" href="/assets/css/admin-dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Event<span>Hive.</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html">Explore Events</a></li>
+                <li><a href="admin-dashboard.html" class="active">Admin Panel</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="signup.html" class="signup-btn">Get Started</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main class="admin-main">
+
+        <!-- ADMIN HERO & METRICS -->
+        <section class="admin-hero">
+            <div class="admin-hero-inner">
+                <div class="admin-welcome">
+                    <div class="hero-label">
+                        <span class="label-dot"></span>
+                        ADMIN CONTROL CENTER
+                    </div>
+                    <h1>Platform Overview, <span id="adminWelcomeName">Admin</span>.</h1>
+                    <p class="admin-subtitle">
+                        Control organizers, inspect every organizer change, manage events, and monitor student participation across EventHive.
+                    </p>
+                </div>
+
+                <div class="admin-kpi-grid" aria-label="Platform statistics">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Total Students</span>
+                        <strong id="kpiStudents">0</strong>
+                        <small id="kpiStudentsSub">0 active</small>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Organizers</span>
+                        <strong id="kpiOrganizers">0</strong>
+                        <small id="kpiOrganizersSub">0 active</small>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Total Events</span>
+                        <strong id="kpiEvents">0</strong>
+                        <small id="kpiEventsSub">0 upcoming • 0 ongoing</small>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Confirmed Seats</span>
+                        <strong id="kpiRegistrations">0</strong>
+                        <small id="kpiRegistrationsSub">0 participant • 0 audience</small>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Cancelled</span>
+                        <strong id="kpiCancelled">0</strong>
+                        <small>Registration cancellations</small>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Admins</span>
+                        <strong id="kpiAdmins">0</strong>
+                        <small>In admins table</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ADMIN WORKSPACE -->
+        <section class="admin-workspace">
+
+            <div id="adminBanner" class="admin-banner" role="status" aria-live="polite" hidden></div>
+
+            <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+                <button type="button" class="admin-tab active" data-tab="overview" role="tab" aria-selected="true">
+                    Overview
+                </button>
+                <button type="button" class="admin-tab" data-tab="organizers" role="tab" aria-selected="false">
+                    Organizers <span id="badgeOrganizers" class="tab-badge">0</span>
+                </button>
+                <button type="button" class="admin-tab" data-tab="audit" role="tab" aria-selected="false">
+                    Organizer Changes &amp; Audit Log
+                </button>
+                <button type="button" class="admin-tab" data-tab="events" role="tab" aria-selected="false">
+                    Events &amp; Registrations
+                </button>
+                <button type="button" class="admin-tab" data-tab="students" role="tab" aria-selected="false">
+                    Students &amp; Admins
+                </button>
+            </div>
+
+
+            <!-- TAB 1: OVERVIEW -->
+            <div id="tab-overview" class="admin-panel active" role="tabpanel">
+                <div class="overview-grid">
+                    <section class="panel-card">
+                        <div class="panel-head">
+                            <h2>Events &amp; Participation by Category</h2>
+                            <span>Live breakdown from MySQL</span>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Events</th>
+                                        <th>Confirmed Registrations</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="categoryBreakdownBody">
+                                    <tr><td colspan="3">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="panel-card">
+                        <div class="panel-head">
+                            <h2>Recent Changes &amp; Activity</h2>
+                            <button type="button" id="jumpToAuditBtn" class="text-link-btn">View Full Audit Log →</button>
+                        </div>
+                        <div id="recentActivityFeed" class="activity-feed">
+                            <p class="muted-text">Loading recent activity...</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+
+            <!-- TAB 2: ORGANIZERS -->
+            <div id="tab-organizers" class="admin-panel" role="tabpanel" hidden>
+                <div class="two-col-layout">
+                    <section class="panel-card">
+                        <div class="panel-head">
+                            <h2>Add New Organizer</h2>
+                            <span>Creates an ORGANIZER account</span>
+                        </div>
+                        <form id="createOrganizerForm" class="admin-form">
+                            <div class="form-row">
+                                <label for="orgFullName">Full Name</label>
+                                <input type="text" id="orgFullName" required placeholder="e.g. Priya Verma">
+                            </div>
+                            <div class="form-row">
+                                <label for="orgEmail">Email Address</label>
+                                <input type="email" id="orgEmail" required placeholder="organizer@campus.edu">
+                            </div>
+                            <div class="form-row">
+                                <label for="orgPassword">Temporary Password</label>
+                                <input type="password" id="orgPassword" required placeholder="Min. 6 characters">
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-row">
+                                    <label for="orgDepartment">Department</label>
+                                    <input type="text" id="orgDepartment" placeholder="e.g. Cultural Committee">
+                                </div>
+                                <div class="form-row">
+                                    <label for="orgContact">Contact Number</label>
+                                    <input type="text" id="orgContact" placeholder="Optional">
+                                </div>
+                            </div>
+                            <button type="submit" class="primary-btn full-width-btn">Create Organizer →</button>
+                        </form>
+                    </section>
+
+                    <section class="panel-card">
+                        <div class="panel-head">
+                            <h2>Assign Organizer to Event</h2>
+                            <span>Updates event_organizers &amp; event owner</span>
+                        </div>
+                        <form id="assignOrganizerForm" class="admin-form">
+                            <div class="form-row">
+                                <label for="assignEventSelect">Select Event</label>
+                                <select id="assignEventSelect" required></select>
+                            </div>
+                            <div class="form-row">
+                                <label for="assignOrganizerSelect">Select Organizer</label>
+                                <select id="assignOrganizerSelect" required></select>
+                            </div>
+                            <button type="submit" class="primary-btn full-width-btn">Assign Organizer →</button>
+                        </form>
+                    </section>
+                </div>
+
+                <section class="panel-card mt-24">
+                    <div class="panel-head">
+                        <h2>All Organizers</h2>
+                        <span>Activate, deactivate, or inspect assigned events and changes made</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Organizer</th>
+                                    <th>Department &amp; Contact</th>
+                                    <th>Assigned Events</th>
+                                    <th>Changes Made</th>
+                                    <th>Status</th>
+                                    <th>Controls</th>
+                                </tr>
+                            </thead>
+                            <tbody id="organizersTableBody">
+                                <tr><td colspan="6">Loading organizers...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+
+            <!-- TAB 3: AUDIT LOG (ORGANIZER CHANGES) -->
+            <div id="tab-audit" class="admin-panel" role="tabpanel" hidden>
+                <section class="panel-card">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Organizer Changes &amp; System Audit Trail</h2>
+                            <span>Every event creation, edit, deletion, assignment, and registration change</span>
+                        </div>
+                        <div class="audit-filters">
+                            <input type="search" id="auditSearchInput" placeholder="Search actor, event, or change...">
+                            <select id="auditRoleFilter">
+                                <option value="ALL">All Roles</option>
+                                <option value="ORGANIZER">Organizer Changes Only</option>
+                                <option value="ADMIN">Admin Actions Only</option>
+                                <option value="STUDENT">Student Actions Only</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>When</th>
+                                    <th>Actor</th>
+                                    <th>Action</th>
+                                    <th>Target</th>
+                                    <th>Change Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditTableBody">
+                                <tr><td colspan="5">Loading audit logs...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+
+            <!-- TAB 4: EVENTS & REGISTRATIONS -->
+            <div id="tab-events" class="admin-panel" role="tabpanel" hidden>
+                <section class="panel-card mb-24">
+                    <div class="panel-head">
+                        <h2>Create Campus Event</h2>
+                        <span>Publish a new event directly as Admin</span>
+                    </div>
+                    <form id="adminCreateEventForm" class="admin-form">
+                        <div class="form-grid-3">
+                            <div class="form-row">
+                                <label for="evName">Event Name</label>
+                                <input type="text" id="evName" required placeholder="e.g. Spring Tech Expo">
+                            </div>
+                            <div class="form-row">
+                                <label for="evCategory">Category</label>
+                                <select id="evCategory" required>
+                                    <option value="TECHNOLOGY">TECHNOLOGY</option>
+                                    <option value="CULTURAL">CULTURAL</option>
+                                    <option value="CELEBRATION">CELEBRATION</option>
+                                    <option value="FESTIVAL">FESTIVAL</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <label for="evVenue">Venue</label>
+                                <input type="text" id="evVenue" required placeholder="e.g. Main Auditorium">
+                            </div>
+                            <div class="form-row">
+                                <label for="evStart">Start Date &amp; Time</label>
+                                <input type="datetime-local" id="evStart" required>
+                            </div>
+                            <div class="form-row">
+                                <label for="evEnd">End Date &amp; Time</label>
+                                <input type="datetime-local" id="evEnd" required>
+                            </div>
+                            <div class="form-row">
+                                <label for="evCapacity">Max Capacity</label>
+                                <input type="number" id="evCapacity" min="1" value="150" required>
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-row">
+                                <label for="evOrganizer">Organizer Name</label>
+                                <input type="text" id="evOrganizer" required placeholder="e.g. Student Council">
+                            </div>
+                            <div class="form-row">
+                                <label for="evDesc">Description</label>
+                                <input type="text" id="evDesc" required placeholder="Short event summary...">
+                            </div>
+                        </div>
+                        <button type="submit" class="primary-btn">Publish Event →</button>
+                    </form>
+                </section>
+
+                <section class="panel-card mb-24">
+                    <div class="panel-head">
+                        <h2>All Events</h2>
+                        <span>Capacity, participant vs audience breakdown, and controls</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Event</th>
+                                    <th>Category &amp; Status</th>
+                                    <th>Date &amp; Venue</th>
+                                    <th>Organizer</th>
+                                    <th>Registrations</th>
+                                    <th>Controls</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminEventsTableBody">
+                                <tr><td colspan="6">Loading events...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel-card">
+                    <div class="panel-head">
+                        <h2>Student Event Registrations</h2>
+                        <span>All audience &amp; participant registrations across events</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Event</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Registered At</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminRegistrationsBody">
+                                <tr><td colspan="5">Loading registrations...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+
+            <!-- TAB 5: STUDENTS & ADMINS -->
+            <div id="tab-students" class="admin-panel" role="tabpanel" hidden>
+                <section class="panel-card mb-24">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Registered Students</h2>
+                            <span>All students, roll numbers, participation counts, and status controls</span>
+                        </div>
+                        <input type="search" id="studentSearchInput" class="inline-search" placeholder="Search name, email, roll no...">
+                    </div>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Academic Info</th>
+                                    <th>Registrations</th>
+                                    <th>Status</th>
+                                    <th>Controls</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                                <tr><td colspan="5">Loading students...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <div class="two-col-layout">
+                    <section class="panel-card">
+                        <div class="panel-head">
+                            <h2>Add Admin Account</h2>
+                            <span>Saved in the MySQL admins table</span>
+                        </div>
+                        <form id="createAdminForm" class="admin-form">
+                            <div class="form-row">
+                                <label for="newAdminName">Full Name</label>
+                                <input type="text" id="newAdminName" placeholder="Platform Admin">
+                            </div>
+                            <div class="form-row">
+                                <label for="newAdminEmail">Email Address</label>
+                                <input type="email" id="newAdminEmail" required placeholder="admin2@eventhive.edu">
+                            </div>
+                            <div class="form-row">
+                                <label for="newAdminPassword">Password</label>
+                                <input type="password" id="newAdminPassword" required placeholder="Enter password">
+                            </div>
+                            <button type="submit" class="primary-btn full-width-btn">Add Admin →</button>
+                        </form>
+                    </section>
+
+                    <section class="panel-card">
+                        <div class="panel-head">
+                            <h2>Admins Table Accounts</h2>
+                            <span>Manual SQL inserts into admins also work directly</span>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Active</th>
+                                        <th>Last Login</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminsTableBody">
+                                    <tr><td colspan="4">Loading admins...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    Event<span>Hive.</span>
+                </a>
+
+                <p>
+                    Bringing people together, one event
+                    and one memory at a time.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="events.html">All Events</a>
+                <a href="admin-dashboard.html">Admin Control Center</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Account</h4>
+                <a href="login.html">Login</a>
+                <a href="signup.html">Create Account</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Connect</h4>
+                <a href="mailto:eventhive@example.com">Contact Us</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 EventHive. All rights reserved.</p>
+            <p>Made with ♡ for campus communities.</p>
+        </div>
+
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/admin-dashboard.js"></script>
+
+</body>
+</html>
