@@ -17,6 +17,7 @@ function buildPhotoGallery(folder, prefix, count, altLabel, wrapParens = false) 
 
 const CHRISTMAS_GALLERY = buildPhotoGallery("christmas", "christmas", 6, "Christmas Celebration", true);
 const DEEPOTSAV_GALLERY = buildPhotoGallery("carousel", "deepotsav", 6, "Deepotsav celebration");
+const FAREWELL_GALLERY = buildPhotoGallery("farewell", "farewell", 3, "Farewell Party", true);
 const HACKATHON_GALLERY = buildPhotoGallery("hackathon", "hackathon", 5, "Hackathon");
 const JANMASHTAMI_GALLERY = buildPhotoGallery("janmashtmi", "jan", 6, "Janmashtami Celebration");
 const TEACHERS_DAY_GALLERY = buildPhotoGallery("teacher", "teacher", 6, "Teachers' Day");
@@ -38,24 +39,8 @@ const STATIC_EVENTS = {
             "Live acoustic & farewell tribute performances",
             "Title awards, senior speeches, and gala dinner"
         ],
-        bannerImage: "/assets/images/events/farewell-banner.svg",
-        gallery: [
-            {
-                src: "/assets/images/events/farewell-banner.svg",
-                caption: "Official Event Poster",
-                alt: "Farewell Party poster"
-            },
-            {
-                src: "/assets/images/events/gallery-stage.svg",
-                caption: "Main Auditorium Stage",
-                alt: "Main Auditorium Stage placeholder"
-            },
-            {
-                src: "/assets/images/events/gallery-moments.svg",
-                caption: "Evening Highlights & Tributes",
-                alt: "Farewell highlights placeholder"
-            }
-        ]
+        bannerImage: FAREWELL_GALLERY[0].src,
+        gallery: FAREWELL_GALLERY
     },
     christmas: {
         eventName: "Christmas Celebration",
@@ -159,6 +144,7 @@ function getCustomEventGallery(eventName) {
     const lower = (eventName || "").toLowerCase();
     if (lower.includes("christmas")) return CHRISTMAS_GALLERY;
     if (lower.includes("deepotsav")) return DEEPOTSAV_GALLERY;
+    if (lower.includes("farewell")) return FAREWELL_GALLERY;
     if (lower.includes("hackathon")) return HACKATHON_GALLERY;
     if (lower.includes("janmasht")) return JANMASHTAMI_GALLERY;
     if (lower.includes("teacher")) return TEACHERS_DAY_GALLERY;

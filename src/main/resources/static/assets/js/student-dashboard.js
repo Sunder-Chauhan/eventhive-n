@@ -40,8 +40,6 @@
     const categoryFilter = document.getElementById("categoryFilter");
     const statusFilter = document.getElementById("statusFilter");
     const datePreset = document.getElementById("datePreset");
-    const dateFromInput = document.getElementById("dateFrom");
-    const dateToInput = document.getElementById("dateTo");
     const sortBySelect = document.getElementById("sortBy");
     const resetFiltersBtn = document.getElementById("resetFiltersBtn");
     const categoryChips = document.getElementById("categoryChips");
@@ -207,34 +205,30 @@
         });
     }
 
-    function applyDatePreset(preset) {
+    function getDateRangeForPreset(preset) {
         const today = new Date();
-        if (preset === "ALL") {
-            dateFromInput.value = "";
-            dateToInput.value = "";
-        } else if (preset === "TODAY") {
+        if (preset === "TODAY") {
             const iso = toIsoDateString(today);
-            dateFromInput.value = iso;
-            dateToInput.value = iso;
-        } else if (preset === "WEEK") {
+            return { fromDate: iso, toDate: iso };
+        }
+        if (preset === "WEEK") {
             const end = new Date(today);
             end.setDate(today.getDate() + 7);
-            dateFromInput.value = toIsoDateString(today);
-            dateToInput.value = toIsoDateString(end);
-        } else if (preset === "MONTH") {
+            return { fromDate: toIsoDateString(today), toDate: toIsoDateString(end) };
+        }
+        if (preset === "MONTH") {
             const start = new Date(today.getFullYear(), today.getMonth(), 1);
             const end = new Date(today.getFullYear(), today.getMonth() + 1, 0);
-            dateFromInput.value = toIsoDateString(start);
-            dateToInput.value = toIsoDateString(end);
+            return { fromDate: toIsoDateString(start), toDate: toIsoDateString(end) };
         }
+        return { fromDate: "", toDate: "" };
     }
 
     function getFilteredEvents() {
         const q = searchInput.value.trim().toLowerCase();
         const cat = categoryFilter.value;
         const status = statusFilter.value;
-        const fromDate = dateFromInput.value;
-        const toDate = dateToInput.value;
+        const { fromDate, toDate } = getDateRangeForPreset(datePreset.value);
         const sortBy = sortBySelect.value;
 
         const filtered = allEvents.filter((event) => {
@@ -800,25 +794,13 @@
     statusFilter.addEventListener("change", renderBrowseEvents);
     sortBySelect.addEventListener("change", renderBrowseEvents);
 
-    datePreset.addEventListener("change", () => {
-        applyDatePreset(datePreset.value);
-        renderBrowseEvents();
-    });
-
-    [dateFromInput, dateToInput].forEach((input) => {
-        input.addEventListener("change", () => {
-            datePreset.value = dateFromInput.value || dateToInput.value ? "CUSTOM" : "ALL";
-            renderBrowseEvents();
-        });
-    });
+    datePreset.addEventListener("change", renderBrowseEvents);
 
     resetFiltersBtn.addEventListener("click", () => {
         searchInput.value = "";
         categoryFilter.value = "ALL";
         statusFilter.value = "ALL";
         datePreset.value = "ALL";
-        dateFromInput.value = "";
-        dateToInput.value = "";
         sortBySelect.value = "DATE_ASC";
         syncCategoryChips();
         renderBrowseEvents();

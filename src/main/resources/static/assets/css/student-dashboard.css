@@ -192,7 +192,7 @@
 
 .filter-grid {
     display: grid;
-    grid-template-columns: 1.7fr repeat(6, 1fr) auto;
+    grid-template-columns: 1.8fr repeat(4, 1fr) auto;
     gap: 14px;
     align-items: end;
 }
